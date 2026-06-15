@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHL Vision | CFOs, Estrutura de Capital e Reperfilamento Financeiro</title>
+  <meta name="description" content="Quando a dívida começa a controlar a estratégia, é hora de repensar a estrutura. Análise executiva para CFOs e Diretores Financeiros." />
+
+  <style>
+    :root{
+      --bg:#050505;
+      --text:#151515;
+      --white:#ffffff;
+      --off:#f7f4eb;
+      --gold:#c9a24a;
+      --gold2:#e1bf69;
+      --line:#ddd3bd;
+      --brown:#7a6126;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:var(--off);
+      line-height:1.55;
+    }
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1180px,92%);margin:0 auto}
+
+    header{
+      position:absolute;
+      top:0;
+      width:100%;
+      z-index:10;
+      color:white;
+      padding:26px 0;
+    }
+    .nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:28px;
+    }
+    .brand{
+      font-size:26px;
+      font-weight:800;
+      line-height:1;
+    }
+    .brand span{
+      display:block;
+      margin-top:6px;
+      color:#d5c492;
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:1.6px;
+      text-transform:uppercase;
+    }
+    .menu{
+      display:flex;
+      gap:32px;
+      color:#ece7d9;
+      font-size:15px;
+    }
+    .menu a:hover{color:var(--gold2)}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:999px;
+      padding:14px 24px;
+      font-weight:800;
+      font-size:15px;
+      border:1px solid transparent;
+      transition:.2s;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+    .btn-gold{
+      background:var(--gold);
+      color:#111;
+      box-shadow:0 10px 28px rgba(201,162,74,.24);
+    }
+    .btn-gold:hover{background:var(--gold2);transform:translateY(-1px)}
+    .btn-outline{
+      color:white;
+      border-color:rgba(255,255,255,.35);
+      background:rgba(255,255,255,.02);
+    }
+    .btn-outline:hover{border-color:var(--gold);color:var(--gold2)}
+    .btn-dark{
+      color:white;
+      background:#111;
+      border-color:#111;
+    }
+    .btn-dark:hover{background:#2a2a2a}
+    .btn-light{
+      color:#111;
+      background:white;
+      border-color:#e4dcc9;
+    }
+    .btn-light:hover{background:#f8f3e7}
+
+    .hero{
+      min-height:760px;
+      color:white;
+      display:flex;
+      align-items:center;
+      padding:140px 0 94px;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.96) 0%, rgba(0,0,0,.86) 45%, rgba(0,0,0,.56) 100%),
+        radial-gradient(circle at 75% 30%, rgba(201,162,74,.25), transparent 24%),
+        linear-gradient(135deg,#111,#242019 55%,#070707);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:after{
+      content:"";
+      position:absolute;
+      right:-220px;
+      top:120px;
+      width:720px;
+      height:720px;
+      border-radius:50%;
+      border:1px solid rgba(201,162,74,.22);
+      box-shadow:0 0 0 80px rgba(201,162,74,.035);
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.08fr .92fr;
+      gap:64px;
+      align-items:center;
+      position:relative;
+      z-index:2;
+    }
+    .kicker{
+      color:var(--gold2);
+      font-size:13px;
+      text-transform:uppercase;
+      letter-spacing:1.8px;
+      font-weight:900;
+      margin-bottom:22px;
+    }
+    h1{
+      font-size:clamp(42px,6vw,76px);
+      line-height:.98;
+      letter-spacing:-2.4px;
+      margin-bottom:26px;
+      font-weight:900;
+    }
+    .hero p{
+      color:#e8e0cf;
+      font-size:20px;
+      max-width:780px;
+      margin-bottom:34px;
+    }
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-bottom:38px;
+    }
+    .hero-tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:18px;
+      color:#ded5bd;
+      font-size:14px;
+      font-weight:700;
+    }
+    .hero-tags span{
+      border-top:1px solid rgba(201,162,74,.42);
+      padding-top:10px;
+      min-width:150px;
+    }
+
+    .hero-card{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:24px;
+      padding:28px;
+      backdrop-filter:blur(12px);
+      box-shadow:0 30px 80px rgba(0,0,0,.35);
+    }
+    .hero-card h3{font-size:25px;margin-bottom:10px;color:white}
+    .hero-card p{font-size:15px;margin-bottom:22px;color:#ddd4bf}
+    .dash-preview{
+      display:grid;
+      gap:12px;
+    }
+    .metric{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      padding:14px;
+      border-radius:14px;
+    }
+    .metric small{
+      display:block;
+      color:#d8cfbd;
+      font-weight:700;
+      margin-bottom:4px;
+    }
+    .metric strong{
+      display:block;
+      color:white;
+      font-size:22px;
+      line-height:1.15;
+    }
+    .bar{
+      height:8px;
+      background:rgba(255,255,255,.12);
+      border-radius:999px;
+      margin-top:10px;
+      overflow:hidden;
+    }
+    .bar span{
+      display:block;
+      height:100%;
+      background:var(--gold);
+      border-radius:999px;
+    }
+
+    section{padding:88px 0}
+    .section-label{
+      color:var(--brown);
+      text-transform:uppercase;
+      letter-spacing:1.8px;
+      font-size:12px;
+      font-weight:900;
+      margin-bottom:14px;
+    }
+    .section-title{
+      font-size:clamp(30px,4vw,52px);
+      line-height:1.08;
+      letter-spacing:-1.4px;
+      margin-bottom:20px;
+      color:#111;
+    }
+    .section-lead{
+      font-size:19px;
+      color:#4d4d4d;
+      max-width:900px;
+      margin-bottom:36px;
+    }
+
+    .cards-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+    .card{
+      background:white;
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:28px;
+      min-height:230px;
+      box-shadow:0 12px 34px rgba(40,30,10,.05);
+    }
+    .card .icon{
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      background:#151515;
+      color:var(--gold2);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:900;
+      margin-bottom:20px;
+    }
+    .card h3{font-size:21px;margin-bottom:10px}
+    .card p{color:#5e5e5e}
+
+    .about{background:white}
+    .split{
+      display:grid;
+      grid-template-columns:.92fr 1.08fr;
+      gap:54px;
+      align-items:start;
+    }
+    .about-box{
+      background:#111;
+      color:white;
+      border-radius:28px;
+      padding:34px;
+      position:sticky;
+      top:24px;
+    }
+    .about-box h3{font-size:28px;margin-bottom:14px}
+    .about-box p{color:#ded6c6}
+
+    .number-list{display:grid;gap:18px}
+    .number-item{
+      display:grid;
+      grid-template-columns:74px 1fr;
+      gap:22px;
+      align-items:start;
+      padding:26px 0;
+      border-bottom:1px solid #e5dccb;
+    }
+    .number-item:last-child{border-bottom:0}
+    .num{
+      color:var(--gold);
+      font-size:44px;
+      line-height:1;
+      font-weight:900;
+      letter-spacing:-1px;
+    }
+    .number-item h3{font-size:25px;line-height:1.12;margin-bottom:8px}
+    .number-item p{color:#5b5b5b}
+
+    .dark-band{
+      color:white;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.80)),
+        radial-gradient(circle at 85% 30%, rgba(201,162,74,.26), transparent 26%),
+        #080808;
+    }
+    .dark-band .section-title,.dark-band .section-lead{color:white}
+    .dark-band .section-label{color:var(--gold2)}
+    .feature-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:24px;
+    }
+    .feature{
+      border:1px solid rgba(255,255,255,.15);
+      background:rgba(255,255,255,.06);
+      border-radius:24px;
+      padding:30px;
+    }
+    .feature h3{color:var(--gold2);font-size:23px;margin-bottom:12px}
+    .feature p{color:#e4ddcd}
+
+    .steps-section{background:var(--off)}
+    .steps{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+    .step{
+      background:white;
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:28px;
+      min-height:280px;
+      position:relative;
+      overflow:hidden;
+    }
+    .step:before{
+      content:"";
+      position:absolute;
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      right:-48px;
+      top:-48px;
+      background:rgba(201,162,74,.12);
+    }
+    .step .step-num{
+      font-size:48px;
+      color:var(--gold);
+      font-weight:900;
+      line-height:1;
+      margin-bottom:22px;
+    }
+    .step h3{font-size:23px;margin-bottom:8px}
+    .step .time{
+      display:inline-block;
+      color:var(--brown);
+      font-weight:900;
+      margin-bottom:14px;
+      font-size:14px;
+    }
+    .step p{color:#5b5b5b}
+
+    .dashboard-section{background:white}
+    .dashboard{
+      background:var(--off);
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:34px;
+      box-shadow:0 16px 42px rgba(40,30,10,.06);
+    }
+    .dashboard-top{
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      align-items:flex-start;
+      border-bottom:1px solid var(--line);
+      padding-bottom:22px;
+      margin-bottom:22px;
+    }
+    .dashboard-top h3{font-size:28px}
+    .pill{
+      background:#111;
+      color:var(--gold2);
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:900;
+      font-size:12px;
+      text-transform:uppercase;
+    }
+    .dash-grid{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:18px;
+    }
+    .chart{
+      background:white;
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:24px;
+      min-height:260px;
+    }
+    .chart-row{
+      margin:18px 0;
+    }
+    .chart-row label{
+      display:flex;
+      justify-content:space-between;
+      color:#4d4d4d;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+    .chart-line{
+      height:14px;
+      background:#eee6d6;
+      border-radius:999px;
+      overflow:hidden;
+    }
+    .chart-line span{
+      display:block;
+      height:100%;
+      background:#111;
+      border-radius:999px;
+    }
+    .chart-line.gold span{background:var(--gold)}
+    .side-metrics{
+      display:grid;
+      gap:12px;
+    }
+    .side-metrics div{
+      background:white;
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:20px;
+    }
+    .side-metrics strong{
+      display:block;
+      font-size:30px;
+      line-height:1;
+    }
+    .side-metrics span{color:#666}
+
+    .ai-section{background:var(--off)}
+    .ai-box{
+      display:grid;
+      grid-template-columns:.95fr 1.05fr;
+      gap:34px;
+      align-items:center;
+    }
+    .chat-panel{
+      background:#111;
+      border-radius:28px;
+      padding:30px;
+      color:white;
+      box-shadow:0 20px 55px rgba(0,0,0,.16);
+    }
+    .chat-panel h3{font-size:26px;margin-bottom:16px}
+    .chat{
+      background:#1b1b1b;
+      border:1px solid #333;
+      border-radius:18px;
+      padding:18px;
+      max-height:320px;
+      overflow:auto;
+    }
+    .message{
+      background:#252525;
+      border:1px solid #383838;
+      border-radius:14px;
+      padding:14px;
+      margin-bottom:10px;
+      color:#eee6d6;
+      font-size:15px;
+    }
+    .message a{color:var(--gold2);font-weight:900}
+    .input-row{
+      display:flex;
+      gap:10px;
+      margin-top:14px;
+    }
+    .input-row input{
+      flex:1;
+      border:1px solid #3c3c3c;
+      background:#0c0c0c;
+      color:white;
+      border-radius:999px;
+      padding:15px 18px;
+      outline:none;
+      font-size:15px;
+    }
+
+    .final{
+      color:white;
+      text-align:center;
+      padding:100px 0;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.76)),
+        radial-gradient(circle at 50% 10%, rgba(201,162,74,.26), transparent 26%),
+        #050505;
+    }
+    .final h2{
+      font-size:clamp(34px,4vw,58px);
+      line-height:1.05;
+      letter-spacing:-1.5px;
+      margin-bottom:20px;
+    }
+    .final p{
+      color:#e4ddcd;
+      font-size:19px;
+      max-width:850px;
+      margin:0 auto 34px;
+    }
+    .final .hero-actions{justify-content:center;margin-bottom:0}
+
+    footer{
+      background:#050505;
+      color:#b9b1a0;
+      padding:42px 0;
+      font-size:14px;
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:28px;
+      border-bottom:1px solid rgba(255,255,255,.12);
+      padding-bottom:28px;
+      margin-bottom:20px;
+    }
+    footer h4{color:white;margin-bottom:10px;font-size:16px}
+    .legal{color:#8f8778;font-size:12px;max-width:1100px}
+    .float-wa{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:40;
+      background:#25D366;
+      color:white;
+      font-weight:900;
+      border-radius:999px;
+      padding:14px 18px;
+      box-shadow:0 16px 34px rgba(0,0,0,.22);
+    }
+
+    @media(max-width:980px){
+      header{position:relative;background:#050505}
+      .menu{display:none}
+      .hero{padding:80px 0}
+      .hero-grid,.split,.ai-box,.footer-grid,.dash-grid{grid-template-columns:1fr}
+      .cards-grid{grid-template-columns:1fr 1fr}
+      .feature-grid{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr 1fr}
+      .about-box{position:relative;top:auto}
+      .dashboard-top{flex-direction:column}
+    }
+    @media(max-width:640px){
+      .nav .btn{display:none}
+      .cards-grid,.steps{grid-template-columns:1fr}
+      .number-item{grid-template-columns:1fr}
+      .hero-actions .btn{width:100%}
+      .input-row{flex-direction:column}
+    }
+  </style>
+</head>
+
+<body>
+  <a class="float-wa" href="https://wa.me/5519978033293" target="_blank">Falar pelo WhatsApp</a>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        PHL Vision
+        <span>CFO Advisory | Estrutura de Capital | M&A</span>
+      </a>
+      <nav class="menu">
+        <a href="#sobre">Sobre</a>
+        <a href="#analise">Análise</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#processo">Processo</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="btn btn-gold" href="https://financegps.online/diagnostico" target="_blank">Solicitar análise executiva</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker">CFOs e Diretores Financeiros | Estrutura de Capital</div>
+          <h1>Quando a dívida começa a controlar a estratégia, é hora de repensar a estrutura.</h1>
+          <p>
+            A PHL Vision apoia CFOs, Diretores Financeiros e Conselhos na análise de passivos, liquidez, estrutura de capital e alternativas estratégicas para recuperar flexibilidade financeira e preservar valor empresarial.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="https://financegps.online/diagnostico" target="_blank">Solicitar análise executiva</a>
+            <a class="btn btn-outline" href="#analise">Ver escopo da análise</a>
+          </div>
+          <div class="hero-tags">
+            <span>Estrutura de capital</span>
+            <span>Liquidez e passivo</span>
+            <span>Funding e investidores</span>
+            <span>M&A estratégico</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h3>Avaliação Executiva</h3>
+          <p>Análise preliminar para entender se a dívida está limitando crescimento, liquidez, margem ou capacidade de decisão.</p>
+          <div class="dash-preview">
+            <div class="metric">
+              <small>Estrutura de Capital</small>
+              <strong>Dívida x Patrimônio</strong>
+              <div class="bar"><span style="width:72%"></span></div>
+            </div>
+            <div class="metric">
+              <small>Liquidez</small>
+              <strong>Pressão de Curto Prazo</strong>
+              <div class="bar"><span style="width:64%"></span></div>
+            </div>
+            <div class="metric">
+              <small>Alternativas</small>
+              <strong>Reperfilamento • Funding • M&A</strong>
+              <div class="bar"><span style="width:82%"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="analise">
+      <div class="container">
+        <div class="section-label">Sinais de alerta financeiro</div>
+        <h2 class="section-title">A estrutura financeira pode estar limitando a estratégia antes mesmo da empresa perceber.</h2>
+        <p class="section-lead">
+          Quando o passivo passa a consumir margem, limitar investimentos e reduzir flexibilidade, o papel do CFO deixa de ser apenas controlar custos e passa a ser redesenhar a arquitetura financeira da empresa.
+        </p>
+
+        <div class="cards-grid">
+          <div class="card">
+            <div class="icon">01</div>
+            <h3>Dívida consumindo margem</h3>
+            <p>Serviço da dívida pressionando resultado, reduzindo EBITDA disponível e limitando reinvestimento.</p>
+          </div>
+          <div class="card">
+            <div class="icon">02</div>
+            <h3>Caixa sob pressão</h3>
+            <p>Liquidez comprometida por vencimentos curtos, custos financeiros altos e concentração de credores.</p>
+          </div>
+          <div class="card">
+            <div class="icon">03</div>
+            <h3>Crescimento travado</h3>
+            <p>Projetos estratégicos adiados por falta de estrutura de capital, funding ou previsibilidade financeira.</p>
+          </div>
+          <div class="card">
+            <div class="icon">04</div>
+            <h3>Dependência de crédito</h3>
+            <p>A empresa passa a operar em função de limites, rolagens e renegociações recorrentes.</p>
+          </div>
+          <div class="card">
+            <div class="icon">05</div>
+            <h3>Baixa flexibilidade</h3>
+            <p>O CFO perde capacidade de alocar capital, negociar e sustentar decisões estratégicas.</p>
+          </div>
+          <div class="card">
+            <div class="icon">06</div>
+            <h3>Governança insuficiente</h3>
+            <p>Indicadores não conectam dívida, caixa, estratégia, valor empresarial e tomada de decisão.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="sobre">
+      <div class="container split">
+        <div class="about-box">
+          <div class="section-label" style="color:var(--gold2)">PHL Vision para CFOs</div>
+          <h3>Arquitetura financeira para recuperar flexibilidade estratégica.</h3>
+          <p>
+            A PHL Vision não substitui o financeiro da empresa. Ela atua como camada estratégica para apoiar decisões sobre passivo, capital, funding, M&A e reorganização de estrutura financeira.
+          </p>
+        </div>
+
+        <div>
+          <div class="section-label">O que avaliamos</div>
+          <h2 class="section-title">Uma leitura executiva da dívida, liquidez e alternativas de capital.</h2>
+          <p class="section-lead">
+            O objetivo é transformar dados financeiros em uma tese clara: manter, reperfilar, captar, reorganizar, vender parte, buscar investidor ou preparar uma operação estratégica.
+          </p>
+
+          <div class="number-list">
+            <div class="number-item">
+              <div class="num">01</div>
+              <div>
+                <h3>Estrutura de capital</h3>
+                <p>Análise do mix entre dívida, patrimônio, capital de giro, garantias, liquidez e capacidade de crescimento.</p>
+              </div>
+            </div>
+            <div class="number-item">
+              <div class="num">02</div>
+              <div>
+                <h3>Perfil da dívida</h3>
+                <p>Leitura de prazo, custo, concentração, credores, garantias, covenants, vencimentos e pressão financeira.</p>
+              </div>
+            </div>
+            <div class="number-item">
+              <div class="num">03</div>
+              <div>
+                <h3>Liquidez e fôlego financeiro</h3>
+                <p>Avaliação da capacidade de suportar crescimento, oscilações de caixa, investimentos e renegociações.</p>
+              </div>
+            </div>
+            <div class="number-item">
+              <div class="num">04</div>
+              <div>
+                <h3>Alternativas estratégicas</h3>
+                <p>Reperfilamento, funding, investidor, dívida estruturada, venda parcial, M&A, carve-out ou reorganização societária.</p>
+              </div>
+            </div>
+            <div class="number-item">
+              <div class="num">05</div>
+              <div>
+                <h3>Governança para decisão</h3>
+                <p>Organização dos cenários para apoiar CFO, CEO, Conselho, sócios e investidores em uma decisão estruturada.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn btn-dark" href="https://financegps.online/diagnostico" target="_blank">Solicitar análise executiva</a>
+            <a class="btn btn-light" href="#processo">Ver processo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-band">
+      <div class="container">
+        <div class="section-label">Diferencial institucional</div>
+        <h2 class="section-title">A dívida não deve ser analisada isoladamente. Ela precisa ser lida junto com valor, caixa, risco e estratégia.</h2>
+        <p class="section-lead">
+          A PHL Vision combina visão financeira, arquitetura de capital, IA executiva e estruturação estratégica para apoiar empresas que precisam recuperar capacidade de decisão.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature">
+            <h3>Do passivo à estratégia</h3>
+            <p>O objetivo não é apenas reduzir pressão financeira, mas entender como a estrutura de capital pode voltar a servir a estratégia da empresa.</p>
+          </div>
+          <div class="feature">
+            <h3>Preparação para capital e M&A</h3>
+            <p>Quando há tese econômica, a análise pode evoluir para funding, entrada de investidor, venda parcial, M&A ou reorganização avançada.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="dashboard">
+      <div class="container">
+        <div class="section-label">Visão executiva</div>
+        <h2 class="section-title">Indicadores para transformar pressão financeira em decisão estruturada.</h2>
+        <p class="section-lead">
+          A página já está preparada para receber dashboards reais, modelagens e indicadores da análise PHL Vision / Finance GPS.
+        </p>
+
+        <div class="dashboard">
+          <div class="dashboard-top">
+            <div>
+              <h3>Capital Structure Review</h3>
+              <p style="color:#5b5b5b;margin-top:6px">Exemplo visual de leitura para CFOs e Conselhos.</p>
+            </div>
+            <span class="pill">Executive View</span>
+          </div>
+
+          <div class="dash-grid">
+            <div class="chart">
+              <div class="chart-row">
+                <label><span>Pressão de curto prazo</span><span>74%</span></label>
+                <div class="chart-line"><span style="width:74%"></span></div>
+              </div>
+              <div class="chart-row">
+                <label><span>Flexibilidade de caixa</span><span>48%</span></label>
+                <div class="chart-line gold"><span style="width:48%"></span></div>
+              </div>
+              <div class="chart-row">
+                <label><span>Potencial de reperfilamento</span><span>68%</span></label>
+                <div class="chart-line gold"><span style="width:68%"></span></div>
+              </div>
+              <div class="chart-row">
+                <label><span>Aderência para funding/M&A</span><span>57%</span></label>
+                <div class="chart-line"><span style="width:57%"></span></div>
+              </div>
+            </div>
+
+            <div class="side-metrics">
+              <div><strong>4</strong><span>cenários financeiros simuláveis</span></div>
+              <div><strong>3</strong><span>alternativas de capital possíveis</span></div>
+              <div><strong>1</strong><span>recomendação executiva inicial</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-section" id="processo">
+      <div class="container">
+        <div class="section-label">Como funciona</div>
+        <h2 class="section-title">Os 4 passos da análise executiva.</h2>
+        <p class="section-lead">
+          Uma jornada objetiva para apoiar CFOs e Diretores Financeiros em decisões sobre dívida, capital e crescimento.
+        </p>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Coleta financeira</h3>
+            <span class="time">1 a 2 dias</span>
+            <p>Levantamento de dívida, fluxo de caixa, credores, garantias, vencimentos, margem e indicadores principais.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Diagnóstico com IA</h3>
+            <span class="time">2 a 5 dias</span>
+            <p>Organização das informações e leitura preliminar de riscos, concentração, restrições e oportunidades.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Cenários financeiros</h3>
+            <span class="time">15 a 30 dias</span>
+            <p>Desenho de alternativas: reperfilamento, funding, dívida estruturada, investidor, M&A ou reorganização.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <h3>Execução estratégica</h3>
+            <span class="time">60 a 120 dias</span>
+            <p>Mandato, negociação, estruturação, investidores, credores ou implementação da alternativa aprovada.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:34px">
+          <a class="btn btn-dark" href="https://financegps.online/diagnostico" target="_blank">Solicitar análise executiva</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ai-section">
+      <div class="container ai-box">
+        <div>
+          <div class="section-label">Conversa com IA</div>
+          <h2 class="section-title">Tire dúvidas iniciais sobre estrutura de capital, dívida e alternativas estratégicas.</h2>
+          <p class="section-lead">
+            A IA pode orientar dúvidas frequentes, explicar a análise executiva e direcionar para uma conversa com especialista.
+          </p>
+          <a class="btn btn-dark" href="https://wa.me/5519978033293" target="_blank">Prefiro falar com especialista</a>
+        </div>
+
+        <div class="chat-panel">
+          <h3>IA PHL Vision</h3>
+          <div class="chat" id="chatBox">
+            <div class="message"><strong>IA:</strong> Olá. Posso ajudar você a entender se a estrutura financeira da empresa está limitando estratégia, liquidez ou crescimento.</div>
+            <div class="message"><strong>Você pode perguntar:</strong> Vale reperfilar a dívida? A empresa está pronta para funding? Como avaliar alternativas de capital?</div>
+          </div>
+          <div class="input-row">
+            <input id="userQuestion" type="text" placeholder="Digite sua pergunta..." />
+            <button class="btn btn-gold" onclick="sendQuestion()">Enviar pergunta</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" id="contato">
+      <div class="container">
+        <div class="section-label" style="color:var(--gold2)">Análise executiva</div>
+        <h2>A estrutura financeira está ajudando ou limitando sua estratégia?</h2>
+        <p>
+          A PHL Vision ajuda CFOs, Diretores Financeiros e Conselhos a organizar passivo, liquidez, estrutura de capital e alternativas para decisões mais consistentes.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="https://financegps.online/diagnostico" target="_blank">Solicitar análise executiva</a>
+          <a class="btn btn-outline" href="https://wa.me/5519978033293" target="_blank">Falar pelo WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h4>Navegação</h4>
+        <p>Sobre<br/>Análise<br/>Dashboard<br/>Processo<br/>Contato</p>
+      </div>
+      <div>
+        <h4>Institucional</h4>
+        <p>PHL Vision<br/>CFO Advisory<br/>Estrutura de Capital<br/>TexanGroup | Drávia Invest</p>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <p>WhatsApp: +55 19 97803-3293<br/>Diagnóstico: financegps.online/diagnostico<br/>Página: draviainvest.com.br/phlvision04</p>
+      </div>
+    </div>
+
+    <div class="container legal">
+      Este material possui caráter informativo e não representa promessa, garantia de resultado, recomendação de investimento, captação pública, oferta pública, aprovação automática de crédito ou orientação financeira regulada. Qualquer operação dependerá de análise específica, documentação, viabilidade econômica, elegibilidade, riscos, negociação entre partes e estrutura jurídica adequada. Em temas jurídicos, contábeis, financeiros ou regulatórios, consulte profissionais especializados.
+      <br/><br/>
+      © 2026 TexanGroup / PHL Vision. Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <script>
+    function sendQuestion(){
+      const input = document.getElementById('userQuestion');
+      const chat = document.getElementById('chatBox');
+      const q = input.value.trim();
+      if(!q){ return; }
+
+      const userMsg = document.createElement('div');
+      userMsg.className = 'message';
+      userMsg.innerHTML = '<strong>Você:</strong> ' + q;
+      chat.appendChild(userMsg);
+
+      const aiMsg = document.createElement('div');
+      aiMsg.className = 'message';
+      aiMsg.innerHTML = '<strong>IA:</strong> Para responder com precisão, o melhor caminho é iniciar a análise executiva. Ela ajuda a entender dívida, liquidez, estrutura de capital, alternativas de funding e potencial de M&A. <br><br><a href="https://financegps.online/diagnostico" target="_blank">Clique aqui para solicitar análise executiva</a> ou fale com um especialista pelo WhatsApp.';
+      chat.appendChild(aiMsg);
+
+      input.value = '';
+      chat.scrollTop = chat.scrollHeight;
+    }
+  </script>
+</body>
+</html>
